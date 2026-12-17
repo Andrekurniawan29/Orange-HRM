@@ -1,20 +1,24 @@
 const { By, until } = require ('selenium-webdriver');
 
-class adminPage {
+class addAdminPage {
     constructor(driver) {
     this.driver = driver;
 
-    this.addButon = By.xpath("//button[@class='oxd-button oxd-button--medium oxd-button--secondary']");
-    this.usernameInput = By.xpath("//input[@placeholder='Type for hints...']");
-    this.selectUserRole = By.xpath("//div[@class='oxd-select-text oxd-select-text--active']/div[@class='oxd-select-text-input']");
+    this.addButton = By.xpath("//button[@class='oxd-button oxd-button--medium oxd-button--secondary']");
+    this.usernameInput = By.xpath("//label[normalize-space()='Username']/ancestor::div[contains(@class,'oxd-input-group')]//input");
+    this.selectUserRole = By.xpath("//label[normalize-space()='User Role']/ancestor::div[contains(@class,'oxd-input-group')]//div[contains(@class,'oxd-select-text')]");
     this.adminRoleOption = By.xpath("//div[@role='listbox']//span[text()='Admin']");
     this.essRoleOption = By.xpath("//div[@role='listbox']//span[text()='ESS']");
-    this.employeeNameInput = By.xpath("//input[@placeholder='Employee Name']");
-    this.selectStatus = By.xpath("//div[@class='oxd-select-text oxd-select-text--active']/div[@class='oxd-select-text-input']");
+    this.employeeNameInput = By.xpath("//input[@placeholder='Type for hints...']");
+    this.selectStatus = By.xpath("//label[normalize-space()='Status']/ancestor::div[contains(@class,'oxd-input-group')]//div[contains(@class,'oxd-select-text')]");
     this.enableStatusOption = By.xpath("//div[@role='listbox']//span[text()='Enabled']");
     this.disableStatusOption = By.xpath("//div[@role='listbox']//span[text()='Disabled']");
     this.resetButton = By.xpath("//button[@type='reset']");
     this.searchButton = By.xpath("//button[@type='submit']");
+    this.cancelButton = By.xpath("//button[@type='button' and contains(@class,'oxd-button--ghost')]");
+    this.saveButton = By.xpath("//button[@type='submit' and contains(@class,'oxd-button--secondary')]");
+    this.passwordInput = By.xpath("//label[normalize-space()='Password']/ancestor::div[contains(@class,'oxd-input-group')]//input");
+    this.passwordInputConfirm = By.xpath("//label[normalize-space()='Confirm Password']/ancestor::div[contains(@class,'oxd-input-group')]//input");
     }
 
 
@@ -63,6 +67,23 @@ class adminPage {
         await option.click();
     }
 
+    async enterPassword(password) {
+        let element = await this.driver.wait(until.elementLocated(this.passwordInput), 10000);
+        await element.clear();
+        await element.sendKeys(password);
+    }
+
+    async enterConfirmPassword(password) {
+        let element = await this.driver.wait(until.elementLocated(this.passwordInputConfirm), 10000);
+        await element.clear();
+        await element.sendKeys(password);
+    }
+
+    async saveEmployee() {
+        let button = await this.driver.wait(until.elementLocated(this.saveButton), 10000);
+        await button.click();
+    }
+    
     async clickResetButton() {
         let button = await this.driver.wait(until.elementLocated(this.resetButton), 10000);
         await button.click();
@@ -74,4 +95,4 @@ class adminPage {
     }
 
 }
-module.exports = adminPage;
+module.exports = addAdminPage;
