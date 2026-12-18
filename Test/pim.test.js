@@ -26,6 +26,6 @@ describe('pim page test dengan POM', function () {
 
     it('Tambah Karyawan baru', async function () {
         await pimPage.fillEmployeeForm('Johnathan','Christian', 'Sujono', '55102');
-        await driver.sleep(3000);
+        await driver.sleep(3200);
     })
 })
