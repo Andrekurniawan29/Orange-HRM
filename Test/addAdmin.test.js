@@ -32,13 +32,15 @@ describe('Admin Page Test dengan POM', function () {
         await adminPage.clickAddButton();
         await adminPage.enterUsername('Test Pertama');
         await adminPage.selectAdminRole();
-        await adminPage.enterEmployeeName('Sarjono');
+        await adminPage.enterEmployeeName('Beckham');
         await adminPage.selectEnabledStatus();
-        await adminPage.enterPassword('12345678');
-        await adminPage.enterConfirmPassword('12345678');
+        await adminPage.enterPassword('Sarjono123');
+        await adminPage.enterConfirmPassword('Sarjono123');
+        await adminPage.saveEmployee();
+        await driver.sleep(3000);
 
         const employeeName = await driver.findElement(adminPage.employeeNameInput).getAttribute('value');
-        assert.strictEqual(employeeName, 'Sarjono', 'Nama employee harus ada');
+        assert.strictEqual(employeeName, 'Beckham', 'Nama employee harus ada');
         await adminPage.saveEmployee();
     });
 });
